@@ -20,8 +20,20 @@ test('actual résumé-backed starter content is preserved',()=>{
  assert.ok(initial.workItems.length>=10);
  assert.equal(initial.experiences.length,3);
  assert.match(initial.profile.shortName,/Shanmukh/);
- assert.equal(initial.blogPosts.length,0);
  assert.equal(initial.credentials.length,0);
+});
+test('public portfolio includes the updated bio, research and notebook posts',()=>{
+ const data=cms.publicPortfolio([]);
+ assert.match(data.profile.introduction,/Dravidian languages/);
+ assert.ok(data.workItems.some(x=>x.id==='low-resource-nlp'&&x.publicationStatus==='ongoing'));
+ const aura=data.workItems.find(x=>x.id==='aura');
+ assert.equal(aura?.publicationStatus,'published');
+ assert.match(aura.paper,/^https:\/\/www\.ijert\.org\/aura-/);
+ assert.ok(data.blogPosts.some(x=>x.slug==='when-did-the-agent-finish'));
+ assert.ok(data.blogPosts.some(x=>x.slug==='evaluating-dravidian-language-models'));
+ for(const {kind,id,payload} of cms.defaultRecords()){
+  assert.equal(cms.validateRecord(kind,id,payload,'published').ok,true,`${kind}:${id}`);
+ }
 });
 test('publishing updates existing work without making duplicates',()=>{
  const old=initial.workItems[0];const replacement={...old,summary:'CMS-published change'};
@@ -40,12 +52,12 @@ test('hidden tombstones remove both built-in and newly published entries',()=>{
 });
 test('draft blogs are never public',()=>{
  const blog={slug:'a-real-post',title:'My note',description:'A description',date:'2026-10-26',category:'Engineering',body:'A real blog draft'};
- assert.equal(cms.publicPortfolio([record('blog',blog.slug,blog,'draft')]).blogPosts.length,0);
- assert.equal(cms.publicPortfolio([record('blog',blog.slug,blog)]).blogPosts.length,1);
+ assert.deepEqual(cms.publicPortfolio([record('blog',blog.slug,blog,'draft')]).blogPosts,initial.blogPosts);
+ assert.ok(cms.publicPortfolio([record('blog',blog.slug,blog)]).blogPosts.some(x=>x.slug===blog.slug));
 });
 test('Published research must have verifiable venue and paper URL',()=>{
  const old=initial.workItems.find(x=>x.id==='aura');
- const bad={...old,publicationStatus:'published'};
+ const bad={...old,venue:undefined,paper:undefined,publicationStatus:'published'};
  assert.equal(cms.validateRecord('work',bad.id,bad,'published').ok,false);
  const good={...bad,venue:'Example Research Venue',paper:'https://example.org/paper'};
  assert.equal(cms.validateRecord('work',good.id,good,'published').ok,true);

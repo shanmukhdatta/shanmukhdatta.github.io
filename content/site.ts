@@ -5,9 +5,9 @@
 export const profile = {
   name: 'Boda Shanmukh Datta',
   shortName: 'Shanmukh Datta',
-  role: 'Engineering student · AI researcher & software builder',
+  role: 'Undergraduate AI researcher · NIT Jalandhar',
   hello: 'Hi, I’m Shanmukh Datta.',
-  introduction: 'I study engineering at NIT Jalandhar and enjoy turning questions into experiments, code, and tools people can use.',
+  introduction: 'I’m an undergraduate AI researcher at NIT Jalandhar, studying Instrumentation and Control Engineering with a minor in Artificial Intelligence. I’m interested in making AI agents easier to verify and evaluating language models for low-resource Dravidian languages.',
   email: 'shanmukhadattaboda069@gmail.com',
   location: 'Jalandhar, India',
   school: 'Dr. B. R. Ambedkar National Institute of Technology Jalandhar',
@@ -44,9 +44,9 @@ export const skills: {group:string;items:string[]}[] = [
 ];
 
 export const roadmap = [
-  {phase:'NOW',title:'Learn, experiment, document',description:'Study engineering and AI while developing practical tools and research prototypes.'},
-  {phase:'NEXT',title:'Stronger reproducibility',description:'Improve evaluations, documentation, and dependable engineering workflows.'},
-  {phase:'FUTURE',title:'Research and useful products',description:'Continue exploring meaningful AI research and production engineering.'},
+  {phase:'NOW',title:'Verify AI agent workflows',description:'Build on my work on checking what an agent actually changed and whether it met the task requirements.'},
+  {phase:'NEXT',title:'Evaluate models for Dravidian languages',description:'Study how data coverage, dialect and script affect language-model performance.'},
+  {phase:'FUTURE',title:'Make experiments easier to reproduce',description:'Document the data, baselines and failure cases so others can check and build on the results.'},
 ];
 
 /** Only verified credentials should be inserted here. Recognition is separate. */

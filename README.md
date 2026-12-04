@@ -9,7 +9,7 @@ A notebook/chalkboard-inspired student portfolio for **Boda Shanmukh Datta**. It
 - Projects/Research/Hackathons/Open Source filters and keyboard-operable paper detail dialog.
 - Green experience slides; separate achievements; education, credentials and roadmap.
 - Real resume PDF, cropped and full-resolution-proportion gallery photo, user-provided project information.
-- Published-research archive stays empty until an actual publication is confirmed.
+- Published research links to the publisher’s paper page. Ongoing research has its own filter.
 
 ## Phase 3: private content management system
 
@@ -48,7 +48,7 @@ npm run start
 
 - `content/site.ts`: introduction, skills, campus experience, achievements, education, roadmap, gallery, verified credentials.
 - `content/work.ts`: all projects and ongoing research with statuses and links. Do not mark a paper as published until verified.
-- `content/blogs.ts`: published blog posts. Currently intentionally empty; no fictitious demo publications.
+- `content/blogs.ts`: public notebook posts on AI agents and evaluating language models.
 - `public/images/shanmukh-hero.webp`: cropped hero portrait with building backdrop.
 - `public/images/shanmukh-gallery.webp`: resized original portrait for gallery.
 - `public/resume/Shanmukh_Datta_Resume.pdf`: saved actual résumé.

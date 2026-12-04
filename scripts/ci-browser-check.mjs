@@ -51,8 +51,14 @@ try{
 
     await page.getByRole('navigation',{name:'Main navigation'}).getByRole('button',{name:'Work'}).click();
     await page.getByRole('group',{name:'Filter work by category'}).getByRole('button',{name:'Research'}).click();
+    await page.getByRole('button',{name:/Read details about Low-resource NLP/}).waitFor({state:'visible'});
     await page.getByRole('group',{name:'Research publication status'}).getByRole('button',{name:/Published/}).click();
-    await page.getByRole('heading',{name:'Published papers archive'}).waitFor({state:'visible'});
+    const publishedPaper=page.getByRole('button',{name:/Read details about AURA/});
+    await publishedPaper.click();
+    const paperLink=page.getByRole('dialog').getByRole('link',{name:/Read paper/});
+    assert.match(await paperLink.getAttribute('href')||'',/^https:\/\/www\.ijert\.org\/aura-/);
+    await page.keyboard.press('Escape');
+    await page.getByRole('dialog').waitFor({state:'hidden'});
     await page.getByRole('group',{name:'Filter work by category'}).getByRole('button',{name:'Projects'}).click();
     const first=page.locator('.work-paper').first();
     await first.focus();await page.keyboard.press('Enter');
@@ -63,9 +69,10 @@ try{
 
     await page.getByRole('navigation',{name:'Main navigation'}).getByRole('button',{name:'About Me'}).click();
     await page.getByRole('heading',{name:'Education / the classroom'}).waitFor({state:'visible'});
-    assert.ok((await page.locator('body').innerText()).includes('NIT Jalandhar'));
+    assert.match(await page.locator('.about-page .about-lead').first().innerText(),/Dravidian languages/);
     await page.getByRole('navigation',{name:'Main navigation'}).getByRole('button',{name:'Blogs'}).click();
-    await page.getByRole('heading',{name:'Pages are being written.'}).waitFor({state:'visible'});
+    await page.getByRole('heading',{name:'When did the agent actually finish?'}).waitFor({state:'visible'});
+    await page.getByRole('heading',{name:'What should we measure in Dravidian language models?'}).waitFor({state:'visible'});
     assert.deepEqual(exceptions,[],'Browser JS errors: '+exceptions.join('; '));
     console.log('PASS '+name+' About, Blogs and no page exceptions');
     await context.close();
