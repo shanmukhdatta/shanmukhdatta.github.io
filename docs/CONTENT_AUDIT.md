@@ -1,7 +1,7 @@
 # Content provenance and placeholders
 
 ## Verified user-provided sources
-- `Boda_Shanmukh_Datta_Resume.pdf` — supplied in an earlier ChatGPT conversation and retrieved from the user's file library. Copied to `public/resume/Shanmukh_Datta_Resume.pdf` without modification.
+- The engineering résumé and academic CV from earlier chats supply the two public PDFs in `public/resume/`. The portfolio uses public contact and research information from those files. Both original documents remain in the source chats.
 - Uploaded portrait `/mnt/data/2489.jpg` in this conversation. The two images in `public/images` are crops/resizes of that same original, not generated/edited representations of the person.
 - Approved section order, interface concept and tagline from the current conversation.
 - Some user-provided repository URLs: `Vinu_Vinu`, `VoiceDoc`, `QSV2G`, `workspace-mcp`, `CLARION`, and the HackerRank Orchestrate project.
@@ -16,7 +16,7 @@
 ## Before publishing
 1. Confirm every project status and remove anything you do not want to showcase.
 2. Verify each externally linked repo's visibility and exact URL.
-3. Confirm that the résumé file is the version you want publicly downloadable and that it includes only contact information you are comfortable publishing. **The website does not expose the résumé phone number in its HTML**, but the PDF itself contains contact information.
+3. Review replacement résumé and CV files for student identifiers, private contact information and nonpublic research before publishing.
 4. Replace the optional personal introduction and roadmap text if you want different wording.
 5. Verify certificate links before adding credentials.
 6. Obtain user review of the cropped photo.

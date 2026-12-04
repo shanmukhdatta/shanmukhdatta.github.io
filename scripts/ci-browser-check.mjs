@@ -42,8 +42,15 @@ try{
     assert.ok(!(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2)),'Horizontal overflow on '+name);
     console.log('PASS '+name+' portrait beside intro and no horizontal overflow');
 
-    const cv=page.getByRole('link',{name:/download cv/i});
-    assert.match(await cv.getAttribute('href')||'',/\.pdf$/i,'Resume download link');
+    const resume=page.getByRole('link',{name:/engineering résumé/i});
+    const cv=page.getByRole('link',{name:/academic cv/i});
+    const download=page.getByRole('link',{name:/download résumé/i});
+    assert.equal(await resume.getAttribute('href'),'/resume/Shanmukh_Datta_Resume.pdf');
+    assert.equal(await cv.getAttribute('href'),'/resume/Shanmukh_Datta_Academic_CV.pdf');
+    assert.equal(await resume.getAttribute('target'),'_blank');
+    assert.equal(await cv.getAttribute('target'),'_blank');
+    assert.equal(await download.getAttribute('href'),await resume.getAttribute('href'));
+    assert.equal(await download.getAttribute('download'),'Shanmukh_Datta_Engineering_Resume.pdf');
     const next=page.getByRole('button',{name:'Next experience'});
     await next.click();
     assert.ok((await page.locator('.experience-card').innerText()).includes('Quantum'),'Next experience failed');

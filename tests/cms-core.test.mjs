@@ -41,6 +41,13 @@ test('publishing updates existing work without making duplicates',()=>{
  assert.equal(snapshot.workItems.filter(x=>x.id===old.id).length,1);
  assert.equal(snapshot.workItems.find(x=>x.id===old.id).summary,'CMS-published change');
 });
+test('legacy profiles keep the academic CV and can set a safe URL',()=>{
+ const {academicCv,...legacyProfile}=initial.profile;
+ assert.equal(academicCv,'/resume/Shanmukh_Datta_Academic_CV.pdf');
+ assert.equal(cms.validateRecord('profile','main',legacyProfile,'published').ok,true);
+ assert.equal(cms.publicPortfolio([record('profile','main',legacyProfile)]).profile.academicCv,academicCv);
+ assert.equal(cms.validateRecord('profile','main',{...legacyProfile,academicCv:'javascript:alert(1)'},'published').ok,false);
+});
 test('drafts do not overwrite published starter content',()=>{
  const old=initial.workItems[0];const snapshot=cms.publicPortfolio([record('work',old.id,{...old,summary:'UNPUBLISHED'},'draft')]);
  assert.equal(snapshot.workItems[0].summary,old.summary);

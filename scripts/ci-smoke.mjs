@@ -73,6 +73,7 @@ try {
   for (const [url, type] of [
     ['/images/shanmukh-hero.webp', 'image/webp'],
     ['/resume/Shanmukh_Datta_Resume.pdf', 'application/pdf'],
+    ['/resume/Shanmukh_Datta_Academic_CV.pdf', 'application/pdf'],
   ]) {
     const response = await get(url);
     assert.equal(response.status, 200, `${url} should be served`);

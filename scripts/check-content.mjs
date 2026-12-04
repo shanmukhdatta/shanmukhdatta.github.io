@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 const root = process.cwd();
-const files = ['content/site.ts','content/work.ts','content/blogs.ts','docs/DESIGN_SPEC.md','public/images/shanmukh-hero.webp','public/images/shanmukh-gallery.webp','public/resume/Shanmukh_Datta_Resume.pdf'];
+const files = ['content/site.ts','content/work.ts','content/blogs.ts','docs/DESIGN_SPEC.md','public/images/shanmukh-hero.webp','public/images/shanmukh-gallery.webp','public/resume/Shanmukh_Datta_Resume.pdf','public/resume/Shanmukh_Datta_Academic_CV.pdf'];
 for (const file of files) {const p=path.join(root,file);if(!fs.existsSync(p)||fs.statSync(p).size===0)throw new Error(`Missing or empty: ${file}`);}
 console.log('Content and asset presence checks passed. These checks do not validate runtime rendering.');

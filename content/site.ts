@@ -17,6 +17,7 @@ export const profile = {
   portrait: '/images/shanmukh-hero.webp',
   gallery: [{ src:'/images/shanmukh-gallery.webp', alt:'Shanmukh standing in front of an ornate architectural facade', caption:'A page from my camera roll' }],
   resume: '/resume/Shanmukh_Datta_Resume.pdf',
+  academicCv: '/resume/Shanmukh_Datta_Academic_CV.pdf',
   github: 'https://github.com/shanmukhdatta',
   linkedin: 'https://www.linkedin.com/in/Shanmukh-Datta',
   tagline: 'Stop doing. Start doing.',

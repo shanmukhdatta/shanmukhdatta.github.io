@@ -86,7 +86,11 @@ function Home({navigate,openWork}:{navigate:(page:Page)=>void;openWork:(category
    <div className="hero-text"><div className="eyebrow">01 / MEET THE STUDENT</div>
     <h1 id="home-heading">Learning.<br/>Building.<br/><mark>Exploring.</mark></h1>
     <p>{profile.hello} {profile.introduction}</p>
-    <div className="hero-actions"><a className="outline-action primary" href={profile.resume} target="_blank" rel="noopener noreferrer">VIEW CV ↗</a><a className="outline-action" href={profile.resume} download="Shanmukh_Datta_Resume.pdf">DOWNLOAD CV ↓</a></div>
+    <div className="hero-actions">
+     <a className="outline-action primary" href={profile.resume} target="_blank" rel="noopener noreferrer">ENGINEERING RÉSUMÉ ↗</a>
+     {profile.academicCv&&<a className="outline-action" href={profile.academicCv} target="_blank" rel="noopener noreferrer">ACADEMIC CV ↗</a>}
+     <a className="outline-action" href={profile.resume} download="Shanmukh_Datta_Engineering_Resume.pdf">DOWNLOAD RÉSUMÉ ↓</a>
+    </div>
     <span className="scribble hero-hint">↓ take a look at my work</span>
    </div>
    <div className="hero-portrait"><img src={profile.portrait} alt="Shanmukh standing in front of an ornate building" className="hero-image content-image-fill"/>

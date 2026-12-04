@@ -51,7 +51,7 @@ npm run start
 - `content/blogs.ts`: public notebook posts on AI agents and evaluating language models.
 - `public/images/shanmukh-hero.webp`: cropped hero portrait with building backdrop.
 - `public/images/shanmukh-gallery.webp`: resized original portrait for gallery.
-- `public/resume/Shanmukh_Datta_Resume.pdf`: saved actual résumé.
+- `public/resume/Shanmukh_Datta_Resume.pdf` and `public/resume/Shanmukh_Datta_Academic_CV.pdf`: public engineering résumé and academic CV.
 
 See `docs/DESIGN_SPEC.md` for the approved visual rules and `docs/CONTENT_AUDIT.md` for data origins and pre-publication checks.
 
@@ -80,7 +80,7 @@ docs/              # Design lock, audit, status
 
 ## Privacy
 
-The PDF contains contact details from the user's original résumé. Review it before publishing to the open internet. The website itself does not print a phone number. No API keys, actual OTP codes, fabricated papers, or fabricated credentials are embedded. The `.env.example` file contains placeholders, not real secrets.
+The public résumé and CV use the portfolio contact email and public links. Student identifiers and private manuscript details are excluded. The `.env.example` file contains placeholders, not real secrets.
 
 ## Accessibility checklist
 

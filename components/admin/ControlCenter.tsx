@@ -10,7 +10,8 @@ const fieldMap:Record<ContentKind,Field[]>={
   {key:'email',label:'Public contact email',type:'email'},{key:'location',label:'Location'},
   {key:'school',label:'Institution'},{key:'degree',label:'Degree'},{key:'minor',label:'Minor'},{key:'years',label:'Study years'},
   {key:'portrait',label:'Hero photo URL',type:'url',help:'Photo remains to the right of the intro, even on mobile.'},
-  {key:'resume',label:'Résumé PDF URL',type:'url'},{key:'github',label:'GitHub URL',type:'url'},
+  {key:'resume',label:'Engineering résumé PDF URL',type:'url'},{key:'academicCv',label:'Academic CV PDF URL',type:'url'},
+  {key:'github',label:'GitHub URL',type:'url'},
   {key:'linkedin',label:'LinkedIn URL',type:'url'},{key:'tagline',label:'Footer slogan'}
  ],
  work:[
@@ -109,7 +110,7 @@ export default function ControlCenter(){
   try{
    const form=new FormData();form.append('file',file);
    if(editing?.kind)form.append('kind',editing.kind);
-   if(key==='resume'||key==='resumeUrl')form.append('kind','resume');
+   if(key==='resume'||key==='academicCv')form.set('folder','resume');
    const response=await fetch('/api/admin/media',{method:'POST',body:form,credentials:'same-origin'});
    const data=await response.json();if(!response.ok)throw Error(data.error||'Upload failed');
    updateField(key,data.url);setNotice('Upload complete. Save and publish this entry to make the change public.');
@@ -157,7 +158,7 @@ export default function ControlCenter(){
        :field.type==='checkbox'?<input type="checkbox" checked={Boolean(draft[field.key])} onChange={e=>updateField(field.key,e.target.checked)}/>
        :<input type={field.type==='email'?'email':'text'} value={field.type==='list'?(Array.isArray(draft[field.key])?(draft[field.key] as string[]).join(', '):''):String(draft[field.key]??'')} onChange={e=>updateField(field.key,field.type==='list'?e.target.value.split(',').map(x=>x.trim()).filter(Boolean):e.target.value)}/>
        }
-       {(field.key==='src'||field.key==='portrait'||field.key==='resume')&&<span className="cc-upload"><input type="file" accept={field.key==='resume'?'application/pdf':'image/jpeg,image/png,image/webp'} disabled={mediaBusy} onChange={e=>{const file=e.target.files?.[0];if(file)void upload(file,field.key)}}/><span className="cc-help">{mediaBusy?'Uploading…':'Or upload a file to your configured media bucket'}</span></span>}
+       {(field.key==='src'||field.key==='portrait'||field.key==='resume'||field.key==='academicCv')&&<span className="cc-upload"><input type="file" accept={field.key==='resume'||field.key==='academicCv'?'application/pdf':'image/jpeg,image/png,image/webp'} disabled={mediaBusy} onChange={e=>{const file=e.target.files?.[0];if(file)void upload(file,field.key)}}/><span className="cc-help">{mediaBusy?'Uploading…':'Or upload a file to your configured media bucket'}</span></span>}
       </label>)}
       <label className="cc-field">Publication state<select value={publishStatus} onChange={e=>setPublishStatus(e.target.value as ContentStatus)}><option value="draft">Draft — private</option><option value="published">Published — visible</option>{kind!=='profile'&&<option value="hidden">Hidden — archived</option>}</select></label>
       {kind==='work'&&draft.publicationStatus==='published'&&<p className="cc-warning">Published papers require a verified publication venue and HTTPS paper link. Unpublished research belongs in Ongoing.</p>}
