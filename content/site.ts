@@ -22,7 +22,7 @@ export const profile = {
   academicCv: '/resume/Shanmukh_Datta_Academic_CV.pdf',
   github: 'https://github.com/shanmukhdatta',
   linkedin: 'https://www.linkedin.com/in/Shanmukh-Datta',
-  tagline: 'Stop doing. Start doing.',
+  tagline: 'Stop thinking. Start doing.',
 } as const;
 
 export type Experience = { role:string; organization:string; period:string; description:string; kind:'Internship'|'Campus experience' };
