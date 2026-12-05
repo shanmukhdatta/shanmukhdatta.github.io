@@ -6,9 +6,11 @@ export const profile = {
   name: 'Boda Shanmukh Datta',
   shortName: 'Shanmukh Datta',
   role: 'Undergraduate AI researcher · NIT Jalandhar',
-  hello: 'Hi, I’m Shanmukh Datta.',
-  introduction: 'I’m an undergraduate AI researcher at NIT Jalandhar, studying Instrumentation and Control Engineering with a minor in Artificial Intelligence. I’m interested in making AI agents easier to verify and evaluating language models for low-resource Dravidian languages.',
-  email: 'shanmukhadattaboda069@gmail.com',
+  hello: 'I am Shanmukh Datta.',
+  introduction: 'I am an undergraduate student at NIT Jalandhar studying Instrumentation and Control Engineering with a minor in Artificial Intelligence. I am interested in building things around AI.',
+  /** Edit this text directly on GitHub to update the green chalkboard on the Home page. */
+  chalkboardNote: 'Right now I am focused on building practical AI systems, wrapping up research on synthetic medical image selection and Dravidian LLM evaluation, and shipping reliable engineering prototypes.',
+  email: 'bodasd.ic.24@nitj.ac.in',
   location: 'Jalandhar, India',
   school: 'Dr. B. R. Ambedkar National Institute of Technology Jalandhar',
   degree: 'B.Tech, Instrumentation and Control Engineering',
@@ -25,23 +27,26 @@ export const profile = {
 
 export type Experience = { role:string; organization:string; period:string; description:string; kind:'Internship'|'Campus experience' };
 export const experiences: Experience[] = [
-  {role:'Web Development Team Member', organization:'Center for Training & Placement · NIT Jalandhar', period:'Dec 2025 – Present', kind:'Campus experience',description:'Develop and maintain a MERN placement portal, including REST APIs for student and company registration.'},
-  {role:'Research Intern — Quantum Machine Learning',organization:'QWorld · QIntern 2026',period:'Jun – Aug 2026',kind:'Internship',description:'Built and evaluated a malware classification pipeline using feature selection and quantum-kernel methods.'},
-  {role:'Software Engineering Intern',organization:'Infosys Springboard',period:'Aug – Nov 2025',kind:'Internship',description:'Built a React/Flask music application using YAMNet for audio mood analysis and caching for repeated requests.'},
+  {role:'Quantum Research Intern', organization:'QWorld · QIntern 2026', period:'Jul 1 – Aug 15, 2026', kind:'Internship', description:'Developed QTagger+, a quantum ML pipeline for malware family classification; investigated quantum kernel concentration, redesigned QSVM readout using local pairwise measurements, and explored generative data augmentation.'},
+  {role:'Intern', organization:'Infosys Springboard', period:'Sep 2025', kind:'Internship', description:'Built an AI music composition system integrating MusicGen with mood classification, genre-conditioned generation, and emotion-aware controls while exploring Indian musical styles.'},
+  {role:'AI/ML Lead', organization:'Google Developer Groups on Campus · NIT Jalandhar', period:'2025 – Present', kind:'Campus experience', description:'Led hands-on workshops on AI agents and AI engineering for junior students, mentored peers in practical AI development, and helped organize campus AI community events.'},
+  {role:'Operations Head', organization:'Entrepreneurship Cell · NIT Jalandhar', period:'2025 – Present', kind:'Campus experience', description:'Managed club operations and coordinated entrepreneurship workshops, student engagement activities, and competitions.'},
 ];
 
 export const achievements = [
-  {year:'2026',title:'Amazon ML Summer School',description:'Selected as a scholar for machine learning training.'},
-  {year:'2026',title:'GSSoC — CodeGraphContext',description:'Contributed to cross-file call-graph resolution in an open-source project.'},
-  {year:'Now',title:'Research and engineering',description:'Continuing experiments, prototypes, and open-source learning.'},
+  {year:'Oct 2026', title:'AURA Published in IJERT', description:'Published "AURA: Evidence-Gated Verification of Task Completion in Multi-Step AI Agents" in IJERT, Vol. 15, Issue 10.'},
+  {year:'Jul – Aug 2026', title:'QWorld — QIntern 2026', description:'Quantum Research Intern (Jul 1 – Aug 15); awarded Third Team Award for Best Presentation for QTagger+.'},
+  {year:'Jun – Jul 2026', title:'Amazon ML Summer School', description:'Selected among 3,000 students nationwide for machine learning training.'},
+  {year:'2026', title:'AAAI 2027 Poster Acceptance', description:'"The Scale Fallacy: Quantifying Cross-Lingual Cultural Drift Across Dravidian Languages" accepted at AAAI-27 Student Abstract and Poster Program.'},
+  {year:'2026', title:'Code2Connect Hackathon', description:'National Finalist.'},
+  {year:'Sep 2025', title:'Infosys Springboard Intern', description:'Built an AI music composition system with MusicGen, mood classification, and genre-conditioned generation.'},
+  {year:'2025', title:'GirlScript Summer of Code', description:'Open-source contributor to graph-based AI tooling, including CodeGraphContext.'},
 ];
 
 export const skills: {group:string;items:string[]}[] = [
-  {group:'Languages',items:['Python','SQL','C++ (basic)']},
-  {group:'AI & machine learning',items:['PyTorch','TensorFlow / Keras','scikit-learn','LangChain','LangGraph']},
-  {group:'Web & backend',items:['React','FastAPI','Flask','REST APIs','Node.js']},
-  {group:'Tools & systems',items:['Git','Linux','Docker','SQLite','MySQL','MongoDB','AWS basics']},
-  {group:'Quantum',items:['PennyLane','Qiskit']},
+  {group:'Languages & ML',items:['Python','TypeScript','SQL','Kotlin','PyTorch','Transformers','FinBERT','XGBoost','scikit-learn','LangGraph','QLoRA']},
+  {group:'Engineering & Systems',items:['FastAPI','React','PostgreSQL','SQLite','SQLAlchemy','Alembic','Firebase','REST APIs','Docker','Jetpack Compose','Git','GitHub Actions','pytest']},
+  {group:'Research & Quantum',items:['LLM evaluation','RAG','Diffusion models','Benchmark design','Mathematical optimization','Backtesting','Quantum machine learning','Qiskit']},
 ];
 
 export const roadmap = [

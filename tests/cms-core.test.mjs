@@ -18,14 +18,16 @@ const record=(kind,id,payload,status='published')=>({kind,id,payload,status,vers
 const initial=cms.defaultPortfolio();
 test('actual résumé-backed starter content is preserved',()=>{
  assert.ok(initial.workItems.length>=10);
- assert.equal(initial.experiences.length,3);
+ assert.equal(initial.experiences.length,4);
  assert.match(initial.profile.shortName,/Shanmukh/);
  assert.equal(initial.credentials.length,0);
 });
 test('public portfolio includes the updated bio, research and notebook posts',()=>{
  const data=cms.publicPortfolio([]);
- assert.match(data.profile.introduction,/Dravidian languages/);
- assert.ok(data.workItems.some(x=>x.id==='low-resource-nlp'&&x.publicationStatus==='ongoing'));
+ assert.match(data.profile.introduction,/Artificial Intelligence/);
+ assert.ok(data.workItems.some(x=>x.id==='compass'&&x.publicationStatus==='ongoing'));
+ assert.ok(data.workItems.some(x=>x.id==='the-scale-fallacy'&&x.publicationStatus==='accepted'));
+ assert.ok(data.workItems.some(x=>x.id==='qsv2g'&&x.publicationStatus==='under-review'));
  const aura=data.workItems.find(x=>x.id==='aura');
  assert.equal(aura?.publicationStatus,'published');
  assert.match(aura.paper,/^https:\/\/www\.ijert\.org\/aura-/);

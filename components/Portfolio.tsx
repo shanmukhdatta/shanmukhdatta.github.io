@@ -8,12 +8,12 @@ const ContentContext = createContext<PortfolioData>(defaultPortfolio());
 const useContent = () => useContext(ContentContext);
 
 type Page = 'home'|'work'|'blogs'|'about';
-type Filter = 'all'|WorkCategory;
+type Filter = WorkCategory;
 const categories: {id:Filter;label:string}[] = [
- {id:'all',label:'All'}, {id:'projects',label:'Projects'}, {id:'research',label:'Research'},
+ {id:'projects',label:'Projects'}, {id:'research',label:'Research'},
  {id:'hackathons',label:'Hackathons'}, {id:'open-source',label:'Open Source'}
 ];
-const greetings = ['నమస్తే!', 'Hello!', 'Bonjour!', 'नमस्ते!', 'வணக்கம்!', 'World!'];
+const greetings = ['నమస్తే!', 'Hi!', 'Hello!', 'Bonjour!', 'नमस्ते!', 'வணக்கம்!', 'World!'];
 
 function ProjectDialog({item,onClose}:{item:WorkItem;onClose:()=>void}){
  const panel=useRef<HTMLDivElement>(null);
@@ -41,6 +41,7 @@ function ProjectDialog({item,onClose}:{item:WorkItem;onClose:()=>void}){
     <div className="dialog-top"><span className="eyebrow">A page from my notebook</span><button className="outline-action compact" onClick={onClose} aria-label="Close project details">✕</button></div>
     <span className="paper-tag">{item.category.replace('-',' ')} · {item.status}</span>
     <h2 id="dialog-title">{item.name}</h2>
+    {item.venue&&<p className="fineprint">{item.venue}</p>}
     <p className="dialog-summary">{item.summary}</p><p className="dialog-detail">{item.detail}</p>
     <div className="tag-row" aria-label="Technologies">{item.stack.map(x=><span className="tag" key={x}>{x}</span>)}</div>
     <div className="dialog-links">
@@ -76,20 +77,21 @@ function Intro({enter}:{enter:()=>void}){
 }
 
 function Home({navigate,openWork}:{navigate:(page:Page)=>void;openWork:(category:Filter)=>void}){
- const {profile,experiences,achievements}=useContent();
- const [experienceIndex,setExperienceIndex]=useState(0);
- const experience=experiences[experienceIndex] || {role:'',organization:'',description:'',period:'',kind:'Internship' as const};
- const reduced=useReducedMotion();
- function changeExperience(direction:number){if(experiences.length)setExperienceIndex(n=>(n+direction+experiences.length)%experiences.length)}
+ const {profile,achievements}=useContent();
  return <>
   <section className="hero notebook-grid" aria-labelledby="home-heading">
-   <div className="hero-text"><div className="eyebrow">01 / MEET THE STUDENT</div>
-    <h1 id="home-heading">Learning.<br/>Building.<br/><mark>Exploring.</mark></h1>
+   <div className="hero-text">
+    <h1 id="home-heading">Love to<br/><mark>build things.</mark></h1>
     <p>{profile.hello} {profile.introduction}</p>
     <div className="hero-actions">
-     <a className="outline-action primary" href={profile.resume} target="_blank" rel="noopener noreferrer">ENGINEERING RÉSUMÉ ↗</a>
-     {profile.academicCv&&<a className="outline-action" href={profile.academicCv} target="_blank" rel="noopener noreferrer">ACADEMIC CV ↗</a>}
-     <a className="outline-action" href={profile.resume} download="Shanmukh_Datta_Engineering_Resume.pdf">DOWNLOAD RÉSUMÉ ↓</a>
+     <div className="split-action primary">
+      <a className="split-view" href={profile.resume} target="_blank" rel="noopener noreferrer">ENGINEERING RÉSUMÉ ↗</a>
+      <a className="split-download" href={profile.resume} download="Shanmukh_Datta_Resume.pdf" aria-label="Download Engineering Résumé" title="Download Engineering Résumé">↓</a>
+     </div>
+     {profile.academicCv&&<div className="split-action">
+      <a className="split-view" href={profile.academicCv} target="_blank" rel="noopener noreferrer">ACADEMIC CV ↗</a>
+      <a className="split-download" href={profile.academicCv} download="Shanmukh_Datta_Academic_CV.pdf" aria-label="Download Academic CV" title="Download Academic CV">↓</a>
+     </div>}
     </div>
     <span className="scribble hero-hint">↓ take a look at my work</span>
    </div>
@@ -109,20 +111,14 @@ function Home({navigate,openWork}:{navigate:(page:Page)=>void;openWork:(category
    </div>
    <div className="quick-links"><button onClick={()=>navigate('work')}>WORK ↗</button><button onClick={()=>navigate('blogs')}>BLOGS ↗</button><button onClick={()=>navigate('about')}>ABOUT ↗</button></div>
   </section>
-  <section className="blackboard" aria-label="Internships and work experience slideshow">
-   <span className="eyebrow board-eyebrow">CHALKBOARD / EXPERIENCE LOG</span><h2 className="scribble">Where I've been learning & working ✳</h2>
-   <div className="experience-card" aria-live="polite" aria-atomic="true">
-    <AnimatePresence mode="wait">
-     <motion.div key={experienceIndex} initial={{opacity:0,x:reduced?0:12}} animate={{opacity:1,x:0}} exit={{opacity:0,x:reduced?0:-12}} transition={{duration:reduced?0:0.2}} className="experience-inner">
-      <span className="eyebrow board-gold">{String(experienceIndex+1).padStart(2,'0')} / {String(experiences.length).padStart(2,'0')} · {experience.kind.toUpperCase()}</span>
-      <h3>{experience.role}</h3><p className="scribble org">{experience.organization}</p><p>{experience.description}</p><span className="eyebrow board-gold">{experience.period}</span>
-     </motion.div>
-    </AnimatePresence>
+  <section className="blackboard" aria-label="What is on my mind">
+   <span className="eyebrow board-eyebrow">CHALKBOARD / WHAT&apos;S ON MY MIND</span><h2 className="scribble">What&apos;s in my mind right now ✳</h2>
+   <div className="experience-card chalkboard-card">
+    <p className="chalkboard-note">{profile.chalkboardNote}</p>
    </div>
-   <div className="experience-controls"><button aria-label="Previous experience" onClick={()=>changeExperience(-1)}>←</button><span className="slide-dots" aria-label={`Experience ${experienceIndex+1} of ${experiences.length}`}>{experiences.map((_,i)=><span key={i} aria-hidden="true">{i===experienceIndex?'●':'○'}</span>)}</span><button aria-label="Next experience" onClick={()=>changeExperience(1)}>→</button></div>
   </section>
-  <section className="paper-section notebook-grid noticeboard" aria-labelledby="notice-heading"><div className="section-heading"><h2 id="notice-heading">On the noticeboard.</h2><span className="scribble">✳ achievements</span></div>
-   <div className="milestone-list">{achievements.map(a=><div className="milestone" key={a.title}><span>{a.year}</span><div><strong>{a.title}</strong><p>{a.description}</p></div></div>)}</div>
+  <section className="paper-section notebook-grid noticeboard" aria-labelledby="notice-heading"><div className="section-heading"><h2 id="notice-heading">On the noticeboard.</h2><span className="scribble">✳ timeline</span></div>
+   <div className="milestone-list">{achievements.map(a=><div className="milestone" key={`${a.year}-${a.title}`}><span>{a.year}</span><div><strong>{a.title}</strong><p>{a.description}</p></div></div>)}</div>
   </section>
  </>;
 }
@@ -130,11 +126,11 @@ function Home({navigate,openWork}:{navigate:(page:Page)=>void;openWork:(category
 function Work({selectedFilter,setSelectedFilter,onSelect}:{selectedFilter:Filter;setSelectedFilter:(f:Filter)=>void;onSelect:(item:WorkItem)=>void}){
  const {workItems}=useContent();
  const [researchStatus,setResearchStatus]=useState<'ongoing'|'published'>('ongoing');
- const filtered=workItems.filter(w=>(selectedFilter==='all'||w.category===selectedFilter) && (w.category!=='research'||selectedFilter==='all'||w.publicationStatus===researchStatus));
+ const filtered=workItems.filter(w=>w.category===selectedFilter && (w.category!=='research'||(researchStatus==='ongoing'?w.publicationStatus==='ongoing':w.publicationStatus==='published'||w.publicationStatus==='accepted'||w.publicationStatus==='under-review')));
  return <section className="paper-section notebook-grid content-page" aria-labelledby="work-heading">
   <div className="eyebrow">02 / ASSIGNMENTS, EXPERIMENTS & IDEAS</div><h1 id="work-heading" className="page-title">Things I made<span className="red-dot">.</span></h1><p className="scribble section-subtitle">Organized like subject folders ↘</p>
   <div className="filter-row" role="group" aria-label="Filter work by category">{categories.map(cat=><button key={cat.id} aria-pressed={selectedFilter===cat.id} onClick={()=>setSelectedFilter(cat.id)}>{cat.label}</button>)}</div>
-  {selectedFilter==='research'&&<div className="filter-row research-filters" role="group" aria-label="Research publication status"><button aria-pressed={researchStatus==='ongoing'} onClick={()=>setResearchStatus('ongoing')}>✎ Ongoing</button><button aria-pressed={researchStatus==='published'} onClick={()=>setResearchStatus('published')}>✓ Published</button></div>}
+  {selectedFilter==='research'&&<div className="filter-row research-filters" role="group" aria-label="Research publication status"><button aria-pressed={researchStatus==='ongoing'} onClick={()=>setResearchStatus('ongoing')}>✎ Ongoing</button><button aria-pressed={researchStatus==='published'} onClick={()=>setResearchStatus('published')}>✓ Published &amp; Papers</button></div>}
   {filtered.length>0?<div className="work-grid">{filtered.map((item,i)=><motion.button key={item.id} layout className={`work-paper paper-color-${i%4}`} onClick={()=>onSelect(item)} aria-label={`Read details about ${item.name}`} whileHover={{y:-3}} whileTap={{scale:0.99}}>
    <span className="paper-tag">{item.category.replace('-',' ')} · {item.status}</span><strong>{item.name} ↗</strong><p>{item.summary}</p><small>{item.stack.join(' · ')}</small>
   </motion.button>)}</div>:<div className="empty-paper"><h2>{selectedFilter==='research'&&researchStatus==='published'?'Published papers archive':'Nothing here yet'}</h2><p>{selectedFilter==='research'&&researchStatus==='published'?'No publications have been verified for this portfolio. When a paper is published, its title, venue, DOI and PDF link can be added here.':'This category will show items when verified content is added.'}</p></div>}
@@ -149,7 +145,7 @@ function Blogs(){const {blogPosts}=useContent();return <section className="paper
 function About(){const {profile,experiences,skills,credentials,roadmap}=useContent();return <section className="paper-section notebook-grid content-page about-page" aria-labelledby="about-heading">
   <div className="eyebrow">04 / BEYOND THE CODE</div><h1 id="about-heading" className="page-title">A little about me.</h1><p className="about-lead">{profile.introduction} I’ve worked on quantum machine learning at QWorld and software engineering at Infosys Springboard. Through GirlScript Summer of Code, I contributed to CodeGraphContext, an open-source tool for analyzing how code connects across files.</p>
   <section className="about-subsection" aria-labelledby="gallery-heading"><h2 id="gallery-heading" className="scribble">My gallery ↘</h2><div className="gallery-grid">{profile.gallery.map(photo=><figure key={photo.src} className="gallery-photo"><div className="gallery-frame"><img src={photo.src} alt={photo.alt} className="gallery-image content-image-fill"/></div><figcaption>{photo.caption}</figcaption></figure>)}</div></section>
-  <section className="about-subsection" aria-labelledby="education-heading"><h2 id="education-heading" className="scribble">Education / the classroom</h2><div className="shelf"><div><h3>{profile.school}</h3><p>{profile.degree}<br/>Minor: {profile.minor}<br/>{profile.years}</p></div><div><h3>Subjects in my notebook</h3><p>Data Structures · Operating Systems · Computer Networks · DBMS · OOP · Machine Learning · Probability & Statistics</p></div></div></section>
+  <section className="about-subsection" aria-labelledby="education-heading"><h2 id="education-heading" className="scribble">Education / the classroom</h2><div className="shelf"><div><h3>{profile.school}</h3><p>{profile.degree}<br/>Minor: {profile.minor}<br/>{profile.years}</p></div><div><h3>Subjects in my notebook</h3><p>Machine Learning · Deep Learning · Generative AI · Quantum Machine Learning · Probability &amp; Statistics · Numerical Methods · Instrumentation &amp; Sensors</p></div></div></section>
   <section className="about-subsection" aria-labelledby="experience-heading"><h2 id="experience-heading" className="scribble">Experience / lines from my journey</h2><div className="timeline">{experiences.map(item=><div key={item.role} className="timeline-item"><strong>{item.role}</strong><p>{item.organization}</p><small>{item.period}</small></div>)}</div></section>
   <section className="about-subsection" aria-labelledby="skills-heading"><h2 id="skills-heading" className="scribble">My toolbox / skills</h2><div className="skill-groups">{skills.map(group=><div key={group.group}><h3>{group.group}</h3><div className="tag-row">{group.items.map(item=><span className="tag" key={item}>{item}</span>)}</div></div>)}</div></section>
   <section className="about-subsection" aria-labelledby="credentials-heading"><h2 id="credentials-heading" className="scribble">Certificates & credentials ✳</h2><div className="shelf"><div><h3>Recognition</h3><p>Amazon ML Summer School 2026 — selected scholar (recognition, not represented as a completion certificate).</p></div><div><h3>Verified certificates</h3>{credentials.length?credentials.map(c=><p key={c.title}>{c.title} · {c.issuer} {c.verifyUrl&&<a href={c.verifyUrl} target="_blank" rel="noopener noreferrer">Verify ↗</a>}</p>):<p>Verified certificates and their links can be added here later. No unverified credentials are displayed.</p>}</div></div></section>
@@ -162,7 +158,7 @@ function Footer(){const {profile}=useContent();return <footer className="page-fo
 export default function Portfolio({initialContent}:{initialContent:PortfolioData}){
  const [intro,setIntro]=useState(true);
  const [page,setPage]=useState<Page>('home');
- const [filter,setFilter]=useState<Filter>('all');
+ const [filter,setFilter]=useState<Filter>('projects');
  const [opened,setOpened]=useState<WorkItem|null>(null);
  const reduced=useReducedMotion();
  const mainRef=useRef<HTMLElement|null>(null);

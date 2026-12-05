@@ -6,7 +6,7 @@ import { blogPosts } from '../content/blogs';
 export type ContentKind = 'profile' | 'work' | 'blog' | 'experience' | 'achievement' | 'skill' | 'credential' | 'gallery' | 'roadmap';
 export type ContentStatus = 'draft' | 'published' | 'hidden';
 export type PortfolioData = {
- profile: { name:string;shortName:string;role:string;hello:string;introduction:string;email:string;location:string;school:string;degree:string;minor:string;years:string;portrait:string;resume:string;academicCv:string;github:string;linkedin:string;tagline:string;gallery:{src:string;alt:string;caption:string}[] };
+ profile: { name:string;shortName:string;role:string;hello:string;introduction:string;chalkboardNote?:string;email:string;location:string;school:string;degree:string;minor:string;years:string;portrait:string;resume:string;academicCv:string;github:string;linkedin:string;tagline:string;gallery:{src:string;alt:string;caption:string}[] };
  experiences: {role:string;organization:string;period:string;description:string;kind:'Internship'|'Campus experience'}[];
  achievements: {year:string;title:string;description:string}[];
  skills: {group:string;items:string[]}[];
@@ -63,8 +63,8 @@ export function validateRecord(kind:unknown,id:unknown,payload:unknown,status:un
  const p=payload as Record<string,unknown>;
  let valid=false;
  switch(kind as ContentKind){
-  case 'profile':valid=id==='main'&&attrs(p,['name','shortName','role','hello','introduction','email','location','school','degree','minor','years','portrait','resume','github','linkedin','tagline'])&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(p.email))&&url(p.portrait,true)&&url(p.resume,true)&&url(p.academicCv,true)&&url(p.github)&&url(p.linkedin)&&Array.isArray(p.gallery);break;
-  case 'work':valid=attrs(p,['name','category','status','summary','detail'])&&list(p.stack)&&['projects','research','hackathons','open-source'].includes(String(p.category))&&optionalText(p.venue,250)&&optionalText(p.doi,200)&&optionalText(p.publicationDate,100)&&url(p.github)&&url(p.live)&&url(p.paper)&&(!p.publicationStatus||['ongoing','published'].includes(String(p.publicationStatus)))&&(!p.featured||typeof p.featured==='boolean')&&(p.publicationStatus!=='published'||(p.category==='research'&&simpleText(p.venue,250)&&typeof p.paper==='string'&&p.paper.length>0&&url(p.paper)))&&p.id===id;break;
+  case 'profile':valid=id==='main'&&attrs(p,['name','shortName','role','hello','introduction','email','location','school','degree','minor','years','portrait','resume','github','linkedin','tagline'])&&optionalText(p.chalkboardNote,3000)&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(p.email))&&url(p.portrait,true)&&url(p.resume,true)&&url(p.academicCv,true)&&url(p.github)&&url(p.linkedin)&&Array.isArray(p.gallery);break;
+  case 'work':valid=attrs(p,['name','category','status','summary','detail'])&&list(p.stack)&&['projects','research','hackathons','open-source'].includes(String(p.category))&&optionalText(p.venue,250)&&optionalText(p.doi,200)&&optionalText(p.publicationDate,100)&&url(p.github)&&url(p.live)&&url(p.paper)&&(!p.publicationStatus||['ongoing','published','accepted','under-review'].includes(String(p.publicationStatus)))&&(!p.featured||typeof p.featured==='boolean')&&(p.publicationStatus!=='published'||(p.category==='research'&&simpleText(p.venue,250)&&typeof p.paper==='string'&&p.paper.length>0&&url(p.paper)))&&p.id===id;break;
   case 'blog':valid=attrs(p,['title','description','date','category','body'])&&p.slug===id;break;
   case 'experience':valid=attrs(p,['role','organization','period','description','kind'])&&['Internship','Campus experience'].includes(String(p.kind));break;
   case 'achievement':valid=attrs(p,['year','title','description']);break;

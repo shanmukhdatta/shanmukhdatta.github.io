@@ -21,7 +21,7 @@ const fieldMap:Record<ContentKind,Field[]>={
   {key:'summary',label:'Short summary',type:'textarea'},{key:'detail',label:'Detailed description',type:'textarea'},
   {key:'stack',label:'Technologies (comma-separated)',type:'list'},
   {key:'github',label:'GitHub URL',type:'url'},{key:'live',label:'Live demo URL',type:'url'},
-  {key:'publicationStatus',label:'Research status',type:'select',options:['','ongoing','published']},
+  {key:'publicationStatus',label:'Research status',type:'select',options:['','ongoing','published','accepted','under-review']},
   {key:'venue',label:'Publication venue (if verified)'},{key:'publicationDate',label:'Publication date'},
   {key:'doi',label:'DOI (optional)'},{key:'paper',label:'Paper URL',type:'url'},
   {key:'featured',label:'Featured work',type:'checkbox'}
