@@ -66,7 +66,7 @@ export const workItems: WorkItem[] = [
   venue:'International Journal of Engineering Research & Technology (IJERT)',
   publicationDate:'2026-10-30',
   paper:'https://www.ijert.org/aura-evidence-gated-verification-of-task-completion-in-multi-step-ai-agents-ijertv15is101283',
-  github:'https://github.com/shanmukhdatta/AURA-Bench',
+  github:'https://github.com/shanmukhdatta/AURA/blob/6d4b71409eba9808d171516383a93eb753576783/README.md',
  },
  {
   id:'qsv2g',
